@@ -22,6 +22,7 @@ const ALL_DEALS_QUERY = `
         isExpired
         affiliateLink
         featuredImage { node { sourceUrl altText } }
+        imageUrl
         dealTags { nodes { name slug } }
         terms { nodes { name taxonomyName } }
       }
@@ -105,6 +106,7 @@ const DEAL_BY_SLUG_QUERY = `
       productDescription
       moreAbout
       featuredImage { node { sourceUrl altText } }
+      imageUrl
       terms { nodes { name taxonomyName slug } }
       seo { title description canonicalUrl }
       bankOffers {
@@ -154,6 +156,7 @@ const STORE_DEALS_QUERY = `
         isExpired
         date
         featuredImage { node { sourceUrl altText } }
+        imageUrl
         terms { nodes { name taxonomyName slug } }
       }
     }

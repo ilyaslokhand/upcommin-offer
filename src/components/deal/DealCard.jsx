@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getDiscount, timeAgo, getTerm } from "@/lib/utils/deal";
+import { getDiscount, timeAgo, getTerm,dealImage  } from "@/lib/utils/deal";
 
 export default function DealCard({
   deal,
@@ -8,7 +8,7 @@ export default function DealCard({
   priority = false,
   horizontal = false,
 }) {
-  const img = deal.featuredImage?.node?.sourceUrl;
+  const img = dealImage(deal, 400);
   const final = deal.finalPrice;
   const original = deal.originalPrice;
   const discount = getDiscount(final, original);
@@ -39,8 +39,9 @@ export default function DealCard({
       >
         {img ? (
           <Image
-            src={img}
-            alt={deal.featuredImage?.node?.altText || deal.title}
+            src={img.src}
+            alt={img.alt}
+            unoptimized={img.remote}
             fill
             priority={priority}
             sizes="(max-width: 768px) 120px, 296px"

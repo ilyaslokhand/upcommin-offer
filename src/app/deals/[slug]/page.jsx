@@ -11,6 +11,7 @@ import { buildMetadata } from "@/lib/seo/buildMetadata";
 import { createMetaDescription } from "@/lib/seo/createMetaDescription";
 import { buildBreadcrumbSchema, buildDealSchema } from "@/lib/seo/schema";
 import JsonLd from "@/lib/seo/JsonLd";
+import { dealImage } from "@/lib/utils/deal";
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }) {
         title: deal.title,
         description: createMetaDescription(deal.productDescription),
         path: `/deals/${deal.slug}`,
-        image: deal.featuredImage?.node?.sourceUrl,
+        image: dealImage(deal, 1000)?.src,
         type: "website",
     });
 }

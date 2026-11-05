@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import NextTopLoader from "nextjs-toploader";
+import { preconnect } from "react-dom";
 
 import { buildOrganizationSchema, buildWebsiteSchema } from "@/lib/seo/schema";
 import JsonLd from "@/lib/seo/JsonLd";
@@ -30,6 +31,7 @@ export const metadata = {
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({ children }) {
+  preconnect("https://m.media-amazon.com");
   return (
     <html
       lang="en"

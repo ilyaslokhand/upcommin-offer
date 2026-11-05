@@ -1,4 +1,5 @@
 import { createMetaDescription } from "./createMetaDescription";
+import { dealImage } from "@/lib/utils/deal";
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://upcomingoffer.com"
@@ -111,7 +112,7 @@ export function buildDealSchema(deal, { storeName, path } = {}) {
     },
   };
 
-  const image = deal.featuredImage?.node?.sourceUrl;
+    const image = dealImage(deal, 1000)?.src;
 
   if (image) {
     schema.image = [image];

@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { getTerm, getDiscount, formatDate } from "@/lib/utils/deal";
+import { getTerm, getDiscount, formatDate,dealImage  } from "@/lib/utils/deal";
 
 export default function DealHero({ deal }) {
-    const img = deal.featuredImage?.node?.sourceUrl;
+    const img = dealImage(deal, 800);
     const store = getTerm(deal.terms, "store");
     const final = deal.finalPrice;
     const original = deal.originalPrice;
@@ -16,8 +16,9 @@ export default function DealHero({ deal }) {
                 <div className="relative w-full aspect-square border border-line rounded-[14px] overflow-hidden bg-[#f4f5f9]">
                     {img && (
                         <Image
-                            src={img}
-                            alt={deal.featuredImage?.node?.altText || deal.title}
+                            src={img.src}
+                            alt={img.alt}
+                            unoptimized={img.remote}
                             fill
                             sizes="(max-width:550px) 100vw, (max-width:768px) 180px, 340px"
                             className="object-cover"
