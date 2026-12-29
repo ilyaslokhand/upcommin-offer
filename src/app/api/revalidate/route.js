@@ -80,8 +80,10 @@ export async function POST(request) {
    * Refresh deal caches.
    */
   if (type === "deal") {
-    // Refresh all deal listings quietly in the background.
-    revalidateTag("deals", "max");
+    // Expire all deal listings immediately.
+    revalidateTag("deals", {
+      expire: 0,
+    });
 
     // Refresh the changed individual deal immediately.
     if (slug) {
