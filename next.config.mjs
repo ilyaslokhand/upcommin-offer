@@ -42,12 +42,6 @@ const nextConfig = {
     ],
   },
 
-  logging: {
-    fetches: {
-      fullUrl: true,
-    },
-  },
-
   async redirects() {
     const {
       postSlugs = [],
