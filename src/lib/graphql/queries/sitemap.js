@@ -16,7 +16,10 @@ const SITEMAP_POSTS_QUERY = `
 `;
 
 export function getSitemapPosts() {
-  return fetchAllNodes(SITEMAP_POSTS_QUERY, "posts", 100);
+  return fetchAllNodes(SITEMAP_POSTS_QUERY, "posts", 100, {
+    revalidate: 86400,
+    tags: ["blogs"],
+  });
 }
 
 // Deals: /deals/[slug]
@@ -35,7 +38,10 @@ const SITEMAP_DEALS_QUERY = `
 `;
 
 export function getSitemapDeals() {
-  return fetchAllNodes(SITEMAP_DEALS_QUERY, "deals", 100);
+  return fetchAllNodes(SITEMAP_DEALS_QUERY, "deals", 100, {
+    revalidate: 300,
+    tags: ["deals"],
+  });
 }
 
 // Stores: /store/[slug]
@@ -54,7 +60,10 @@ const SITEMAP_STORES_QUERY = `
 `;
 
 export function getSitemapStores() {
-  return fetchAllNodes(SITEMAP_STORES_QUERY, "stores", 20);
+  return fetchAllNodes(SITEMAP_STORES_QUERY, "stores", 20, {
+    revalidate: 86400,
+    tags: ["stores"],
+  });
 }
 
 // Sales: /sale/[slug]
@@ -73,7 +82,10 @@ const SITEMAP_SALES_QUERY = `
 `;
 
 export function getSitemapSales() {
-  return fetchAllNodes(SITEMAP_SALES_QUERY, "sales", 20);
+  return fetchAllNodes(SITEMAP_SALES_QUERY, "sales", 20, {
+    revalidate: 86400,
+    tags: ["sales"],
+  });
 }
 
 // Blog categories: /blog/category/[slug]
@@ -96,7 +108,15 @@ const SITEMAP_BLOG_CATEGORIES_QUERY = `
 `;
 
 export function getSitemapBlogCategories() {
-  return fetchAllNodes(SITEMAP_BLOG_CATEGORIES_QUERY, "categories", 20);
+  return fetchAllNodes(
+    SITEMAP_BLOG_CATEGORIES_QUERY,
+    "categories",
+    20,
+    {
+      revalidate: 86400,
+      tags: ["blogs", "blog-categories"],
+    }
+  );
 }
 
 // Parent deal categories and their subcategories.
@@ -126,5 +146,13 @@ const SITEMAP_DEAL_CATEGORIES_QUERY = `
 // run this query, read the dealCategories results, and fetch parent categories 20 at a time until all parents are collected.
 
 export function getSitemapDealCategories() {
-  return fetchAllNodes(SITEMAP_DEAL_CATEGORIES_QUERY, "dealCategories", 20);
+  return fetchAllNodes(
+    SITEMAP_DEAL_CATEGORIES_QUERY,
+    "dealCategories",
+    20,
+    {
+      revalidate: 86400,
+      tags: ["categories"],
+    }
+  );
 }
